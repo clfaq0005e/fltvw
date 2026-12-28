@@ -3,6 +3,11 @@
 #include <stdio.h>
 #include <string.h>
 
+#define RED "\x1b[1;31m"
+#define GREEN "\x1b[1;32m"
+#define BLUE "\x1b[1;34m"
+#define RESET "\x1b[0m"
+
 typedef union {
     float f;
     uint32_t u;
@@ -18,12 +23,20 @@ void print_float_bits(float f) {
 	    printf(" ");
 	}
 
+	if (i == 0) {
+	    printf(RED);
+	} else if (i == 1) {
+	    printf(GREEN);
+	} else if (i == 9) {
+	    printf(BLUE);
+	}
+
 	size_t bit_ix = 31 - i;
 	uint32_t bit = (bits.u >> bit_ix) & 1u;
 	printf("%u", bit);
     }
 
-    printf("\n");
+    printf(RESET "\n");
 }
 
 int main(void) {
